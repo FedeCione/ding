@@ -17,7 +17,7 @@ import type { LatestOnline } from '@/server/agenda';
 import { switchRoleAction } from '../../actions';
 
 /** Fired when someone books online, so every part of the screen can react. */
-export const ONLINE_EVENT = 'timbre:online';
+export const ONLINE_EVENT = 'ding:online';
 export interface OnlineNews {
   id: number;
   day: string;

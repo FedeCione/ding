@@ -43,11 +43,11 @@ async function Header({ lang }: { lang: 'es' | 'en' }) {
         <Link
           href={`/${lang}`}
           className="flex items-center gap-1.5"
-          aria-label="Timbre"
+          aria-label="Ding"
         >
           <BellIcon className="size-6" />
           <span className="condensed hidden text-lg font-extrabold sm:inline">
-            Timbre
+            Ding
           </span>
         </Link>
         <div className="border-rule min-w-0 border-l pl-4">

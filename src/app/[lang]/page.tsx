@@ -23,7 +23,7 @@ export default async function Landing({ params }: PageProps<'/[lang]'>) {
         <p className="flex items-center gap-2">
           <BellIcon className="size-7" />
           <span className="condensed text-2xl font-extrabold tracking-tight">
-            Timbre
+            Ding
           </span>
           <span className="border-rule-strong text-ink-2 rounded-[3px] border px-1.5 text-[12px] font-medium">
             {t.common.demo}

@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const t = DICTIONARIES[lang];
   return {
-    title: { default: t.meta.title, template: '%s · Timbre' },
+    title: { default: t.meta.title, template: '%s · Ding' },
     description: t.meta.description,
     alternates: { languages: { es: '/es', en: '/en' } },
   };

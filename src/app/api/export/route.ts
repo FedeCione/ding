@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     { from, to },
     lang,
   );
-  const name = `timbre-${from}-${to}.xlsx`;
+  const name = `ding-${from}-${to}.xlsx`;
   return new NextResponse(file, {
     headers: {
       'Content-Type':

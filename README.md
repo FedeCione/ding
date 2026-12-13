@@ -1,4 +1,4 @@
-# Timbre
+# Ding
 
 Bookings, clients and the till for small businesses that work by
 appointment: hair salons, clinics, workshops and vets.

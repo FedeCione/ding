@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# Timbre
+# Ding
 
 Bookings, clients and the till for appointment businesses, built as a
 demo: each visitor gets a sample business that expires 3 days after the

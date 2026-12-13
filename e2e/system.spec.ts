@@ -85,7 +85,7 @@ test('the owner downloads the period as Excel', async ({ page }) => {
     page.getByRole('link', { name: 'Descargar Excel' }).click(),
   ]);
   expect(file.suggestedFilename()).toMatch(
-    /^timbre-\d{4}-\d{2}-\d{2}-\d{4}-\d{2}-\d{2}\.xlsx$/,
+    /^ding-\d{4}-\d{2}-\d{2}-\d{4}-\d{2}-\d{2}\.xlsx$/,
   );
 });
 

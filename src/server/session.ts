@@ -7,7 +7,7 @@ export interface Session {
   role: Role;
 }
 
-export const SESSION_COOKIE = 'timbre';
+export const SESSION_COOKIE = 'ding';
 /** Matches how long an unused business lives, plus room to come back. */
 export const SESSION_DAYS = 7;
 

@@ -10,6 +10,6 @@ export default defineConfig({
     url:
       process.env.DATABASE_URL_UNPOOLED ??
       process.env.DATABASE_URL ??
-      'postgres://timbre:timbre@localhost:5435/timbre',
+      'postgres://ding:ding@localhost:5435/ding',
   },
 });

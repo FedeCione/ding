@@ -16,7 +16,7 @@ browser ── proxy.ts (picks /es or /en) ── app/[lang]/...
 
 - **Landing** (`app/[lang]/page.tsx`, static). The phone and the desk
   run entirely in the browser: `buildSample` generates the same business
-  the server would, from the seed `timbre`, and `sample/views.ts` derives
+  the server would, from the seed `ding`, and `sample/views.ts` derives
   the agenda and the free times from it. No database load for visitors
   who only look.
 - **Open the full system** (`startDemo`). Validates the form with Zod,

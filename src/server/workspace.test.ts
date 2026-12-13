@@ -19,7 +19,7 @@ const makeNew = (changes: Partial<NewWorkspace> = {}): NewWorkspace => ({
   locale: 'es',
   name: null,
   timeZone: 'America/Argentina/Buenos_Aires',
-  seed: 'timbre',
+  seed: 'ding',
   asOf: NOW,
   origin: 'abc',
   ...changes,

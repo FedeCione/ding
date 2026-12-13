@@ -103,7 +103,7 @@ const LAPSED_CLIENTS = 9;
 const VISITS_PER_DAY = 4.5;
 const OWING = 4;
 /** The landing page and the full system build the same business with it. */
-export const SAMPLE_SEED = 'timbre';
+export const SAMPLE_SEED = 'ding';
 
 const MINUTE = 60_000;
 const HOUR = 60;

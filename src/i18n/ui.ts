@@ -15,7 +15,7 @@ export function fill(
 
 const es = {
   meta: {
-    title: 'Timbre: reservas, clientes y caja para negocios con turnos',
+    title: 'Ding: reservas, clientes y caja para negocios con turnos',
     description:
       'Tus clientes reservan desde el celular y la agenda se llena sola. Recepción cobra, cierra la caja y sabe quién dejó de venir. Demo con datos de ejemplo.',
   },
@@ -110,12 +110,12 @@ const es = {
     samplePhone: '(11) 5555-0199',
     nameError: 'Escribe tu nombre.',
     phoneError: 'Escribe un teléfono con al menos 8 números.',
-    poweredBy: 'Reservas con Timbre',
+    poweredBy: 'Reservas con Ding',
   },
   bookingPage: {
     note: 'Así reservan los clientes de {business}. Lo que reserves aquí suena al instante en la agenda del sistema.',
     gone: 'Esta página de reservas era de una demo que ya se borró.',
-    tryIt: 'Probar Timbre',
+    tryIt: 'Probar Ding',
   },
   agenda: {
     newBooking: 'Nueva reserva',
@@ -266,7 +266,7 @@ export type Dictionary = typeof es;
 
 const en: Dictionary = {
   meta: {
-    title: 'Timbre: bookings, clients and cash for appointment businesses',
+    title: 'Ding: bookings, clients and cash for appointment businesses',
     description:
       'Clients book from their phone and the schedule fills itself. The front desk takes payments, closes the till and knows who stopped coming. Demo with sample data.',
   },
@@ -360,12 +360,12 @@ const en: Dictionary = {
     samplePhone: '(415) 555-0199',
     nameError: 'Write your name.',
     phoneError: 'Write a phone with at least 8 digits.',
-    poweredBy: 'Bookings by Timbre',
+    poweredBy: 'Bookings by Ding',
   },
   bookingPage: {
     note: 'This is how clients of {business} book. Whatever you book here rings on the system’s schedule right away.',
     gone: 'This booking page belonged to a demo that has been deleted.',
-    tryIt: 'Try Timbre',
+    tryIt: 'Try Ding',
   },
   agenda: {
     newBooking: 'New booking',
