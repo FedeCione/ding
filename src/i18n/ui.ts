@@ -224,6 +224,7 @@ const es = {
     period28: 'Últimos 28 días',
     vsPrevious: 'vs. los {n} días anteriores',
     noPrevious: 'sin datos para comparar',
+    same: 'igual que los {n} días anteriores',
     kpis: {
       sales: 'Ventas',
       visits: 'Atenciones',
@@ -467,6 +468,7 @@ const en: Dictionary = {
     period28: 'Last 28 days',
     vsPrevious: 'vs. the previous {n} days',
     noPrevious: 'nothing to compare with',
+    same: 'same as the previous {n} days',
     kpis: {
       sales: 'Sales',
       visits: 'Visits',
