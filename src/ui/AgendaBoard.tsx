@@ -141,7 +141,7 @@ export function AgendaBoard({
               {hour === open
                 ? null
                 : // Whole hours read better without ":00" in English.
-                  timeLabel(hour, locale).replace(':00 ', ' ')}
+                  timeLabel(hour, locale).replace(':00\u00a0', '\u00a0')}
             </span>
           ))}
           {showNow ? (

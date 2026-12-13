@@ -26,13 +26,16 @@ export function dayLabel(
   }).format(atNoon(day));
 }
 
-/** "15:30" in Spanish, "3:30 PM" in English. */
+/**
+ * "15:30" in Spanish, "3:30 PM" in English. A no-break space keeps AM and PM
+ * on the same line as the time.
+ */
 export function timeLabel(minutes: Minutes, locale: Locale): string {
   const hours = Math.floor(minutes / 60);
   const rest = String(minutes % 60).padStart(2, '0');
   if (locale === 'es') return `${String(hours).padStart(2, '0')}:${rest}`;
   const twelve = hours % 12 || 12;
-  return `${twelve}:${rest} ${hours < 12 ? 'AM' : 'PM'}`;
+  return `${twelve}:${rest}\u00a0${hours < 12 ? 'AM' : 'PM'}`;
 }
 
 export const timeOf = (iso: string | Date, timeZone: string, locale: Locale) =>
