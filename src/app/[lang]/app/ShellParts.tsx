@@ -174,6 +174,9 @@ export function BookingPageButton({
 }
 
 const EVERY_MS = 2500;
+/** A screen nobody touches for this long stops asking, so the database can sleep. */
+const IDLE_MS = 10 * 60 * 1000;
+const WAKE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel'] as const;
 
 /**
  * Asks every few seconds whether the business changed. When it did, the
@@ -207,8 +210,16 @@ export function LiveBell({
 
   useEffect(() => {
     let stopped = false;
+    let lastActive = Date.now();
+    const awake = () => {
+      const idle = Date.now() - lastActive > IDLE_MS;
+      lastActive = Date.now();
+      // Back from a pause: catch up at once instead of on the next tick.
+      if (idle) void check();
+    };
     async function check() {
       if (document.visibilityState !== 'visible') return;
+      if (Date.now() - lastActive > IDLE_MS) return;
       try {
         const response = await fetch('/api/live', { cache: 'no-store' });
         if (!response.ok) return;
@@ -234,9 +245,15 @@ export function LiveBell({
       }
     }
     const timer = setInterval(check, EVERY_MS);
+    for (const name of WAKE_EVENTS) {
+      window.addEventListener(name, awake, { passive: true });
+    }
+    document.addEventListener('visibilitychange', awake);
     return () => {
       stopped = true;
       clearInterval(timer);
+      for (const name of WAKE_EVENTS) window.removeEventListener(name, awake);
+      document.removeEventListener('visibilitychange', awake);
     };
   }, [router, timeZone]);
 

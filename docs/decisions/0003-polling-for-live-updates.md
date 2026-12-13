@@ -16,4 +16,7 @@ visible. The route compares a version number that every write bumps.
 ## Consequences
 
 Up to 2.5 seconds of delay, which is fine for a front desk. One small
-query per open tab every 2.5 seconds; hidden tabs don't poll.
+query per open tab every 2.5 seconds; hidden tabs don't poll, and a tab
+nobody has touched for 10 minutes pauses until someone moves the mouse
+or presses a key, so a forgotten tab doesn't keep the free database
+awake. A real front desk would want that pause longer or gone.

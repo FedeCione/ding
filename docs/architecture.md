@@ -51,7 +51,8 @@ closings and follow_ups (`src/server/db/schema.ts`).
 
 ## Live updates
 
-The shell polls `/api/live` every 2.5 seconds while the tab is visible.
+The shell polls `/api/live` every 2.5 seconds while the tab is visible
+and someone has used it in the last 10 minutes.
 The route returns the workspace version and the latest online booking.
 A new version triggers `router.refresh()`; a new online booking rings the
 bell, shows a notice, closes the QR popover and highlights the slip.
