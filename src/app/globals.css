@@ -1,1 +1,166 @@
 @import 'tailwindcss';
+
+/*
+ * The front desk of a small business: a cool grey counter, carbonless
+ * booking slips in one paper color per professional, numbered in red,
+ * written in navy ballpoint, stamped green once paid. The bell is brass.
+ */
+@theme {
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-counter: #e4e8ec;
+  --color-counter-deep: #d5dbe1;
+  --color-sheet: #fafaf7;
+  --color-sheet-sunk: #f1f2ee;
+
+  --color-ink: #1f2a44;
+  --color-ink-2: #465169;
+  --color-ink-3: #5d6678;
+  --color-ink-4: #8b93a3;
+
+  --color-pen: #2346b8;
+  --color-pen-deep: #1a3590;
+  --color-pen-wash: #e6ecfa;
+
+  --color-numbering: #a52b23;
+  --color-stamp: #1d6f46;
+  --color-stamp-wash: #e3f1e8;
+  --color-brass: #8a6418;
+  --color-brass-bright: #d9a537;
+  --color-brass-wash: #f7ecd2;
+
+  --color-canary: #fff0a6;
+  --color-pink: #f9d3dc;
+  --color-blue: #d2e2f6;
+  --color-green: #d3eed8;
+
+  --color-rule: rgb(31 42 68 / 0.16);
+  --color-rule-soft: rgb(31 42 68 / 0.08);
+  --color-rule-strong: rgb(31 42 68 / 0.32);
+
+  /* Sequential ramp for "how full", checked with the palette validator. */
+  --color-heat-1: #9aaeea;
+  --color-heat-2: #7591dd;
+  --color-heat-3: #5273cd;
+  --color-heat-4: #3456b7;
+  --color-heat-5: #1f3a94;
+
+  --shadow-lifted:
+    0 1px 2px rgb(31 42 68 / 0.12), 0 8px 24px rgb(31 42 68 / 0.14);
+  --shadow-slip: 0 1px 0 rgb(31 42 68 / 0.1);
+
+  --animate-ring: ring 0.9s ease-in-out;
+  --animate-drop: drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-stamp: stamp 0.28s cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  @keyframes ring {
+    0%,
+    100% {
+      transform: rotate(0);
+    }
+    15% {
+      transform: rotate(14deg);
+    }
+    30% {
+      transform: rotate(-12deg);
+    }
+    45% {
+      transform: rotate(9deg);
+    }
+    60% {
+      transform: rotate(-6deg);
+    }
+    75% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes drop {
+    from {
+      transform: translateY(-14px) rotate(-1.5deg);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes stamp {
+    from {
+      transform: scale(1.6) rotate(-8deg);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1) rotate(-8deg);
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-counter text-ink antialiased;
+    font-feature-settings: 'kern', 'liga';
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pen);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-pen-wash);
+  }
+}
+
+@layer components {
+  /* A sheet of the book: paper on the counter. */
+  .sheet {
+    @apply border-rule bg-sheet rounded-[3px] border;
+  }
+
+  /* The perforated top edge of a carbonless slip. */
+  .perforated {
+    background-image: radial-gradient(
+      circle at 4px -1px,
+      var(--color-counter) 2.2px,
+      transparent 2.6px
+    );
+    background-size: 8px 5px;
+    background-repeat: repeat-x;
+  }
+
+  /* Printed serial numbers, like a numbering machine. */
+  .numbering {
+    @apply text-numbering tabular-nums;
+    font-stretch: 75%;
+    letter-spacing: 0.02em;
+  }
+
+  .condensed {
+    font-stretch: 80%;
+  }
+  .narrow {
+    font-stretch: 90%;
+  }
+
+  /* Closed hours: a light diagonal hatch, readable without color. */
+  .hatched {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-rule-soft) 0 1px,
+      transparent 1px 7px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
