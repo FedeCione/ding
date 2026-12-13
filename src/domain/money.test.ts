@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { currencyFor, money, toCents } from './money';
+import {
+  cashFloat,
+  currencyFor,
+  money,
+  nicePrice,
+  priceScale,
+  toCents,
+} from './money';
 
 describe('money', () => {
   it('writes amounts the way each language does', () => {
@@ -25,5 +32,31 @@ describe('money', () => {
     expect(currencyFor('Atlantic/Canary')).toBe('€');
     expect(currencyFor('America/Mexico_City')).toBe('$');
     expect(currencyFor('Europe/London')).toBe('£');
+  });
+});
+
+describe('local prices', () => {
+  it('prices the sample in what things cost where the business is', () => {
+    expect(priceScale('America/Argentina/Buenos_Aires')).toBe(700);
+    expect(priceScale('America/Mexico_City')).toBe(17);
+    expect(priceScale('America/Bogota')).toBe(2000);
+    expect(priceScale('Europe/Madrid')).toBe(1);
+    expect(priceScale('America/New_York')).toBe(1);
+    expect(currencyFor('America/Lima')).toBe('S/');
+    expect(money(4_500, 'es', 'S/')).toBe('S/ 45');
+  });
+
+  it('rounds to prices a shop would print', () => {
+    expect(nicePrice(12_600)).toBe(12_500);
+    expect(nicePrice(12_800)).toBe(13_000);
+    expect(nicePrice(1_440)).toBe(1_400);
+    expect(nicePrice(306)).toBe(310);
+    expect(nicePrice(18)).toBe(18);
+    expect(nicePrice(18.4)).toBe(18);
+  });
+
+  it('starts the drawer with a float worth about forty dollars', () => {
+    expect(cashFloat('Europe/Madrid')).toBe(40_00);
+    expect(cashFloat('America/Argentina/Cordoba')).toBe(28_000_00);
   });
 });

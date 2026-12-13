@@ -1,5 +1,5 @@
 import { and, asc, desc, eq, gte, inArray, lt, or, sql } from 'drizzle-orm';
-import { CASH_FLOAT } from '@/domain/sample/build';
+import { cashFloat } from '@/domain/money';
 import { addDays, dayOf, instantAt, type Day } from '@/domain/time';
 import { PAYMENT_METHODS, type PaymentMethod } from '@/domain/types';
 import type { Refusal, Result } from './bookings';
@@ -94,7 +94,10 @@ async function movementsOn(
     .orderBy(asc(t.payments.at), asc(t.payments.id));
 }
 
-function drawer(movements: { kind: string; method: string; amount: number }[]) {
+function drawer(
+  movements: { kind: string; method: string; amount: number }[],
+  float: number,
+) {
   const sum = (kind: string, method?: string) =>
     movements
       .filter((m) => m.kind === kind && (!method || m.method === method))
@@ -105,7 +108,7 @@ function drawer(movements: { kind: string; method: string; amount: number }[]) {
       amount: sum('sale', method),
     })),
     expenses: sum('expense'),
-    expected: CASH_FLOAT + sum('sale', 'cash') - sum('expense', 'cash'),
+    expected: float + sum('sale', 'cash') - sum('expense', 'cash'),
   };
 }
 
@@ -180,8 +183,8 @@ export async function cashDay(
 
   return {
     day,
-    opening: CASH_FLOAT,
-    ...drawer(movements),
+    opening: cashFloat(timeZone),
+    ...drawer(movements, cashFloat(timeZone)),
     movements: movements.map((m) => ({ ...m, at: m.at.toISOString() })),
     toCharge: unpaid.map(({ paid, ...visit }) => ({
       ...visit,
@@ -229,15 +232,17 @@ export async function closeDay(
     const business = await bumpVersion(tx, workspaceId);
     if (!business) return refuse('not_found');
     const day = dayOf(now, business.timeZone);
+    const float = cashFloat(business.timeZone);
     const { expected } = drawer(
       await movementsOn(tx, workspaceId, day, business.timeZone),
+      float,
     );
     const inserted = await tx
       .insert(t.closings)
       .values({
         workspaceId,
         day,
-        opening: CASH_FLOAT,
+        opening: float,
         expected,
         counted,
         closedAt: now,

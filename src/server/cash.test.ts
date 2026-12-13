@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CASH_FLOAT } from '@/domain/sample/build';
+import { cashFloat } from '@/domain/money';
 import { dayOf } from '@/domain/time';
 import { charge, createBooking, setStatus } from './bookings';
 import { addExpense, cashDay, closeDay, pastClosings } from './cash';
@@ -18,14 +18,14 @@ describe('cashDay', () => {
 
     const cash = await cashDay(db, id, TODAY, NOW);
 
-    expect(cash.opening).toBe(CASH_FLOAT);
+    expect(cash.opening).toBe(cashFloat(TZ));
     expect(cash.sales).toEqual([
       { method: 'cash', amount: total('sale', 'cash') },
       { method: 'transfer', amount: total('sale', 'transfer') },
       { method: 'card', amount: total('sale', 'card') },
     ]);
     expect(cash.expected).toBe(
-      CASH_FLOAT + total('sale', 'cash') - total('expense', 'cash'),
+      cashFloat(TZ) + total('sale', 'cash') - total('expense', 'cash'),
     );
     expect(cash.movements).toHaveLength(today.length);
     expect(cash.closing).toBeNull();

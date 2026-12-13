@@ -1,9 +1,10 @@
 import type { Locale } from './types';
 
-export type Currency = '$' | '€' | '£';
+export type Currency = '$' | '€' | '£' | 'S/';
 
 export function currencyFor(timeZone: string): Currency {
   if (timeZone === 'Europe/London') return '£';
+  if (timeZone === 'America/Lima') return 'S/';
   if (timeZone.startsWith('Europe/') || timeZone === 'Atlantic/Canary') {
     return '€';
   }
@@ -19,9 +20,41 @@ export function money(cents: number, locale: Locale, currency: Currency) {
   }).format(Math.abs(cents) / 100);
   const sign = cents < 0 ? '-' : '';
   if (locale === 'en') return `${sign}${currency}${number}`;
-  return currency === '$'
-    ? `${sign}$ ${number}`
+  return currency === '$' || currency === 'S/'
+    ? `${sign}${currency} ${number}`
     : `${sign}${number} ${currency}`;
+}
+
+/**
+ * Roughly how many local units the sample's dollar prices are worth, so a
+ * haircut in Buenos Aires reads $ 12.500 and not $ 18.
+ */
+const SCALES: [RegExp, number][] = [
+  [/^America\/(Argentina\/|Buenos_Aires$|Cordoba$|Mendoza$)/, 700],
+  [
+    /^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Hermosillo|Mazatlan|Tijuana|Bahia_Banderas|Matamoros|Ojinaga|Ciudad_Juarez)$/,
+    17,
+  ],
+  [/^America\/Bogota$/, 2000],
+  [/^America\/(Santiago|Punta_Arenas)$/, 800],
+  [/^America\/Montevideo$/, 35],
+  [/^America\/Lima$/, 2.5],
+];
+
+export function priceScale(timeZone: string): number {
+  return SCALES.find(([zone]) => zone.test(timeZone))?.[1] ?? 1;
+}
+
+/** Rounds to a price a shop would print: 12.500, 1.400, 310, 18. */
+export function nicePrice(units: number): number {
+  const step =
+    units >= 10_000 ? 500 : units >= 1_000 ? 100 : units >= 100 ? 10 : 1;
+  return Math.round(units / step) * step;
+}
+
+/** The change the drawer starts the day with, in cents. */
+export function cashFloat(timeZone: string): number {
+  return nicePrice(40 * priceScale(timeZone)) * 100;
 }
 
 /**

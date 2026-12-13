@@ -16,6 +16,7 @@ import {
   type PaymentMethod,
   type Source,
 } from '../types';
+import { cashFloat, nicePrice, priceScale } from '../money';
 import { createRandom } from './random';
 import { FIRST_NAMES, LAST_NAMES, TEMPLATES } from './templates';
 
@@ -101,7 +102,8 @@ const LAPSED_CLIENTS = 9;
 /** What one professional does on a usual day. */
 const VISITS_PER_DAY = 4.5;
 const OWING = 4;
-export const CASH_FLOAT = 40_00;
+/** The landing page and the full system build the same business with it. */
+export const SAMPLE_SEED = 'timbre';
 
 const MINUTE = 60_000;
 const HOUR = 60;
@@ -123,6 +125,8 @@ export function buildSample(input: SampleInput): Sample {
   const { asOf, locale, timeZone, type } = input;
   const template = TEMPLATES[locale][type];
   const today = dayOf(asOf, timeZone);
+  const scale = priceScale(timeZone);
+  const float = cashFloat(timeZone);
   const random = createRandom(`${input.seed}/${type}/${locale}/${today}`);
   const offsetOf = (day: Day) => daysBetween(today, day);
 
@@ -142,7 +146,7 @@ export function buildSample(input: SampleInput): Sample {
     id: index + 1,
     name: service.name,
     minutes: service.minutes,
-    price: service.price * 100,
+    price: nicePrice(service.price * scale) * 100,
   }));
   const staff = template.staff.map((person, index) => ({
     id: index + 1,
@@ -356,11 +360,11 @@ export function buildSample(input: SampleInput): Sample {
     const day = addDays(today, offset);
     if (!shifts.some((s) => s.weekday === weekdayOf(day))) continue;
     const cashSales = cashByDay.get(day) ?? 0;
-    let expected = CASH_FLOAT + cashSales;
+    let expected = float + cashSales;
 
     if (random.chance(0.35)) {
       const { concept, amount } = random.pick(template.expenses);
-      const spent = random.between(...amount) * 100;
+      const spent = nicePrice(random.between(...amount) * scale) * 100;
       const when = at(day, random.between(10 * 60, 17 * 60));
       if (when <= asOf) {
         const inCash = spent <= cashSales / 2;
@@ -377,10 +381,12 @@ export function buildSample(input: SampleInput): Sample {
     }
 
     if (offset < 0) {
-      const off = random.chance(0.12) ? random.pick([-500, -200, 100, 300]) : 0;
+      const off = random.chance(0.12)
+        ? random.pick([-5, -2, 1, 3]) * nicePrice(scale) * 100
+        : 0;
       closings.push({
         day,
-        opening: CASH_FLOAT,
+        opening: float,
         expected,
         counted: expected + off,
         closedAt: at(day, template.close * HOUR + 15),
