@@ -6,7 +6,9 @@ export default defineConfig({
   out: './drizzle',
   casing: 'snake_case',
   dbCredentials: {
+    // Migrations go straight to Postgres, not through Neon's pooler.
     url:
+      process.env.DATABASE_URL_UNPOOLED ??
       process.env.DATABASE_URL ??
       'postgres://timbre:timbre@localhost:5435/timbre',
   },

@@ -63,6 +63,13 @@ pnpm test:e2e      # builds, serves on :3100 and drives the main flows
 
 The end-to-end suite needs the database from `compose.yaml` running.
 
+## Deploy
+
+Vercel with a Neon Postgres database from the Vercel Marketplace, both
+on free plans. The Neon integration sets `DATABASE_URL` and
+`DATABASE_URL_UNPOOLED`; add `SESSION_SECRET` yourself. `vercel.json`
+runs the migrations before each build.
+
 ## Layout
 
 ```
