@@ -814,8 +814,8 @@ function NewBookingPanel({
                   setStaffId(null);
               }}
             >
-              {s.name}
-              <span className="ml-1 opacity-75">
+              {s.name}{' '}
+              <span className="opacity-75">
                 {money(s.price, lang, currency)}
               </span>
             </Choice>
