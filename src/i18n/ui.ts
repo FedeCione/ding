@@ -40,6 +40,7 @@ const es = {
     cancel: 'Cancelar',
     save: 'Guardar',
     saving: 'Guardando…',
+    saved: 'Cambios guardados.',
     back: 'Volver',
     anyone: 'Cualquiera',
     minutes: '{n} min',
@@ -184,6 +185,7 @@ const es = {
     phone: 'Teléfono',
     phoneTaken: 'Ese teléfono ya es de otro cliente.',
     noHistory: 'Todavía no tiene visitas.',
+    noFollowUps: 'Nada anotado todavía.',
     paidPart: 'Pagó {amount}',
   },
   cash: {
@@ -282,6 +284,7 @@ const en: Dictionary = {
     cancel: 'Cancel',
     save: 'Save',
     saving: 'Saving…',
+    saved: 'Changes saved.',
     back: 'Back',
     anyone: 'Anyone',
     minutes: '{n} min',
@@ -425,6 +428,7 @@ const en: Dictionary = {
     phone: 'Phone',
     phoneTaken: 'That phone belongs to another client.',
     noHistory: 'No visits yet.',
+    noFollowUps: 'Nothing noted yet.',
     paidPart: 'Paid {amount}',
   },
   cash: {
