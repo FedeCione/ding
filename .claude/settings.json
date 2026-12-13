@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(corepack pnpm@10.33.0 dev:*)",
+      "Bash(corepack pnpm@10.33.0 build:*)",
+      "Bash(corepack pnpm@10.33.0 test:*)",
+      "Bash(corepack pnpm@10.33.0 typecheck:*)",
+      "Bash(corepack pnpm@10.33.0 lint:*)",
+      "Bash(corepack pnpm@10.33.0 exec vitest:*)",
+      "Bash(corepack pnpm@10.33.0 exec playwright test:*)",
+      "Bash(corepack pnpm@10.33.0 exec prettier:*)",
+      "Bash(corepack pnpm@10.33.0 exec eslint:*)",
+      "Bash(corepack pnpm@10.33.0 exec tsc:*)",
+      "Bash(corepack pnpm@10.33.0 db:migrate:*)",
+      "Bash(corepack pnpm@10.33.0 db:generate:*)",
+      "Bash(docker compose up:*)",
+      "Bash(docker compose ps:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ]
+  }
+}
