@@ -554,3 +554,39 @@ export async function bookingContext(
     })),
   };
 }
+
+/** Bookings customers made online lately, to cap abuse of the public page. */
+export async function onlineBookingsSince(
+  db: Db,
+  workspaceId: string,
+  since: Date,
+): Promise<number> {
+  const [row] = await db
+    .select({ n: sql<number>`count(*)`.mapWith(Number) })
+    .from(t.appointments)
+    .where(
+      and(
+        eq(t.appointments.workspaceId, workspaceId),
+        eq(t.appointments.source, 'online'),
+        gt(t.appointments.createdAt, since),
+      ),
+    );
+  return row.n;
+}
+
+export async function staffOf(
+  db: Db,
+  workspaceId: string,
+  id: number,
+): Promise<number> {
+  const [row] = await db
+    .select({ staffId: t.appointments.staffId })
+    .from(t.appointments)
+    .where(
+      and(
+        eq(t.appointments.workspaceId, workspaceId),
+        eq(t.appointments.id, id),
+      ),
+    );
+  return row.staffId;
+}
