@@ -170,6 +170,7 @@ const es = {
     message:
       'Hola {first}, ¿cómo estás? Hace {weeks} semanas de tu última visita a {business}. ¿Te reservo un lugar esta semana?',
     messageCopied: 'Mensaje copiado. Quedó anotado que le escribiste.',
+    copyFailed: 'No se pudo copiar. Copia el mensaje desde aquí:',
     followUpNote: 'Le escribí para que vuelva.',
     contacted: 'Le escribiste {when}',
     showing: 'Mostrando {shown} de {total}',
@@ -419,6 +420,7 @@ const en: Dictionary = {
     message:
       'Hi {first}, how are you? It has been {weeks} weeks since your last visit to {business}. Shall I book you in this week?',
     messageCopied: 'Message copied. Noted that you reached out.',
+    copyFailed: 'Couldn’t copy it. Copy the message from here:',
     followUpNote: 'Messaged them to come back.',
     contacted: 'Messaged {when}',
     showing: 'Showing {shown} of {total}',

@@ -19,7 +19,7 @@ export function WriteButton({
   contacted: string | null;
 }) {
   const t = DICTIONARIES[lang];
-  const [done, setDone] = useState(false);
+  const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const [pending, start] = useTransition();
   return (
     <span className="flex flex-wrap items-center gap-2">
@@ -29,12 +29,17 @@ export function WriteButton({
         title={message}
         onClick={() =>
           start(async () => {
-            await navigator.clipboard.writeText(message).catch(() => undefined);
+            const copied = await navigator.clipboard.writeText(message).then(
+              () => true,
+              () => false,
+            );
+            // Only note the follow-up once the message is really on the clipboard.
+            if (!copied) return setState('manual');
             const result = await addFollowUpAction({
               clientId,
               note: t.clients.followUpNote,
             });
-            if (result.ok) setDone(true);
+            if (result.ok) setState('copied');
           })
         }
         className="border-rule-strong hover:border-pen inline-flex items-center gap-1.5 rounded-[3px] border px-2 py-1 text-[13px]"
@@ -43,8 +48,21 @@ export function WriteButton({
         {t.clients.write}
       </button>
       <span className="text-ink-3 text-[13px]" aria-live="polite">
-        {done ? t.clients.messageCopied : contacted}
+        {state === 'copied'
+          ? t.clients.messageCopied
+          : state === 'manual'
+            ? t.clients.copyFailed
+            : contacted}
       </span>
+      {state === 'manual' ? (
+        <textarea
+          readOnly
+          value={message}
+          rows={3}
+          onFocus={(event) => event.currentTarget.select()}
+          className="border-rule-strong bg-sheet-sunk w-full rounded-[3px] border px-2.5 py-2 text-[13px]"
+        />
+      ) : null}
     </span>
   );
 }
