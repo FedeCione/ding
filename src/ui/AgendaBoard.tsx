@@ -315,7 +315,15 @@ function Slip({
                 title={labels.online}
               />
             ) : null}
-            <span className="numbering text-[11px] leading-tight">{a.id}</span>
+            {paid && !tall ? (
+              // A short slip has no room below, so the stamp takes the
+              // number's place instead of covering it.
+              <Stamp small>{labels.paid}</Stamp>
+            ) : (
+              <span className="numbering text-[11px] leading-tight">
+                {a.id}
+              </span>
+            )}
           </span>
         </div>
         <span className="text-ink-2 truncate text-[12px] leading-tight">
@@ -339,7 +347,7 @@ function Slip({
           </span>
         ) : null}
       </div>
-      {paid ? (
+      {paid && tall ? (
         <span className="absolute right-1.5 bottom-1">
           <Stamp>{labels.paid}</Stamp>
         </span>
