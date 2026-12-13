@@ -212,50 +212,55 @@ export async function loadReport(
   const where = (table: { workspaceId: AnyPgColumn }) =>
     eq(table.workspaceId, workspaceId);
 
-  const [appointments, payments, shifts, staff, services] = await Promise.all([
-    db
-      .select({
-        id: t.appointments.id,
-        clientId: t.appointments.clientId,
-        staffId: t.appointments.staffId,
-        serviceId: t.appointments.serviceId,
-        startsAt: t.appointments.startsAt,
-        endsAt: t.appointments.endsAt,
-        status: t.appointments.status,
-        source: t.appointments.source,
-        price: t.appointments.price,
-      })
-      .from(t.appointments)
-      .where(and(where(t.appointments), lt(t.appointments.startsAt, now))),
-    db
-      .select({
-        kind: t.payments.kind,
-        amount: t.payments.amount,
-        method: t.payments.method,
-        at: t.payments.at,
-      })
-      .from(t.payments)
-      .where(where(t.payments)),
-    db
-      .select({
-        staffId: t.shifts.staffId,
-        weekday: t.shifts.weekday,
-        start: t.shifts.start,
-        end: t.shifts.end,
-      })
-      .from(t.shifts)
-      .where(where(t.shifts)),
-    db
-      .select({ id: t.staff.id, name: t.staff.name, paper: t.staff.paper })
-      .from(t.staff)
-      .where(where(t.staff))
-      .orderBy(asc(t.staff.id)),
-    db
-      .select({ id: t.services.id, name: t.services.name })
-      .from(t.services)
-      .where(where(t.services))
-      .orderBy(asc(t.services.id)),
-  ]);
+  const [appointments, clients, payments, shifts, staff, services] =
+    await Promise.all([
+      db
+        .select({
+          id: t.appointments.id,
+          clientId: t.appointments.clientId,
+          staffId: t.appointments.staffId,
+          serviceId: t.appointments.serviceId,
+          startsAt: t.appointments.startsAt,
+          endsAt: t.appointments.endsAt,
+          status: t.appointments.status,
+          source: t.appointments.source,
+          price: t.appointments.price,
+        })
+        .from(t.appointments)
+        .where(and(where(t.appointments), lt(t.appointments.startsAt, now))),
+      db
+        .select({ id: t.clients.id, createdAt: t.clients.createdAt })
+        .from(t.clients)
+        .where(where(t.clients)),
+      db
+        .select({
+          kind: t.payments.kind,
+          amount: t.payments.amount,
+          method: t.payments.method,
+          at: t.payments.at,
+        })
+        .from(t.payments)
+        .where(where(t.payments)),
+      db
+        .select({
+          staffId: t.shifts.staffId,
+          weekday: t.shifts.weekday,
+          start: t.shifts.start,
+          end: t.shifts.end,
+        })
+        .from(t.shifts)
+        .where(where(t.shifts)),
+      db
+        .select({ id: t.staff.id, name: t.staff.name, paper: t.staff.paper })
+        .from(t.staff)
+        .where(where(t.staff))
+        .orderBy(asc(t.staff.id)),
+      db
+        .select({ id: t.services.id, name: t.services.name })
+        .from(t.services)
+        .where(where(t.services))
+        .orderBy(asc(t.services.id)),
+    ]);
 
   return {
     report: buildReport({
@@ -263,6 +268,7 @@ export async function loadReport(
       timeZone: business.timeZone,
       days,
       appointments,
+      clients,
       payments,
       shifts,
     }),

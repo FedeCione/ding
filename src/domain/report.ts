@@ -31,8 +31,9 @@ export interface ReportInput {
   timeZone: string;
   /** Length of the period, ending today. The previous one is as long. */
   days: number;
-  /** Every booking there is: a client is new only on the first one. */
   appointments: ReportAppointment[];
+  /** A client counts as new in the period they were first written down. */
+  clients: { id: number; createdAt: Date }[];
   payments: ReportPayment[];
   shifts: Shift[];
 }
@@ -92,10 +93,7 @@ export function buildReport(input: ReportInput): Report {
   }));
   const kept = appointments.filter((a) => a.status !== 'cancelled');
 
-  const firstVisit = new Map<number, Day>();
-  for (const a of kept.toSorted((x, y) => +x.startsAt - +y.startsAt)) {
-    if (!firstVisit.has(a.clientId)) firstVisit.set(a.clientId, a.day);
-  }
+  const joined = input.clients.map((c) => dayOf(c.createdAt, timeZone));
 
   const capacity = (start: Day, end: Day, staffId?: number) => {
     let minutes = 0;
@@ -123,15 +121,16 @@ export function buildReport(input: ReportInput): Report {
     return {
       sales,
       visits: done.length,
-      averageTicket: done.length ? Math.round(sales / done.length) : 0,
+      // Whole units: nobody quotes an average ticket in cents.
+      averageTicket: done.length
+        ? Math.round(sales / done.length / 100) * 100
+        : 0,
       occupancy: share(
         booked.reduce((sum, a) => sum + length(a), 0),
         capacity(start, end),
       ),
       noShows: share(missed.length, done.length + missed.length),
-      newClients: [...firstVisit.values()].filter(
-        (day) => day >= start && day <= end,
-      ).length,
+      newClients: joined.filter((day) => day >= start && day <= end).length,
       expenses: inside(payments)
         .filter((p) => p.kind === 'expense')
         .reduce((sum, p) => sum + p.amount, 0),

@@ -50,6 +50,7 @@ const makeInput = (changes: Partial<ReportInput> = {}): ReportInput => ({
   timeZone: TZ,
   days: 7,
   appointments: [],
+  clients: [],
   payments: [],
   shifts: [{ staffId: 1, weekday: 6, start: 9 * 60, end: 13 * 60 }],
   ...changes,
@@ -79,7 +80,7 @@ describe('buildReport', () => {
       averageTicket: 20_00,
       occupancy: 0.75,
       noShows: 1 / 3,
-      newClients: 3,
+      newClients: 0,
       expenses: 15_00,
     });
     expect(report.methods).toEqual([
@@ -102,18 +103,19 @@ describe('buildReport', () => {
     expect(change(10, 0)).toBeNull();
   });
 
-  it('counts a client as new only in the period of the first visit', () => {
+  it('counts a client as new in the period they were first written down', () => {
     const report = buildReport(
       makeInput({
-        appointments: [
-          makeAppointment('2026-12-05', 9, { clientId: 7 }),
-          makeAppointment(TODAY, 9, { clientId: 7 }),
-          makeAppointment(TODAY, 10, { clientId: 8 }),
+        clients: [
+          { id: 6, createdAt: instantAt('2026-10-01', 600, TZ) },
+          { id: 7, createdAt: instantAt('2026-12-05', 600, TZ) },
+          { id: 8, createdAt: instantAt(TODAY, 600, TZ) },
+          { id: 9, createdAt: instantAt(TODAY, 700, TZ) },
         ],
       }),
     );
 
-    expect(report.totals.newClients).toBe(1);
+    expect(report.totals.newClients).toBe(2);
     expect(report.previous.newClients).toBe(1);
   });
 
@@ -220,6 +222,7 @@ describe('buildReport on a real-sized business', () => {
       timeZone,
       days: 28,
       appointments: sample.appointments,
+      clients: sample.clients,
       payments: sample.payments,
       shifts: sample.shifts,
     });
