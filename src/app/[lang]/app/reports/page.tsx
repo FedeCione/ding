@@ -217,7 +217,7 @@ async function Reports({
     }).format(new Date(Date.UTC(2026, 0, 4 + weekday, 12)));
 
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <h1 className="condensed text-2xl font-bold">{t.reports.title}</h1>
         <p className="text-ink-3 text-sm">
@@ -256,7 +256,7 @@ async function Reports({
         {kpis.map((kpi) => (
           <div key={kpi.key} className="bg-sheet px-4 py-3">
             <p className="text-ink-2 text-[13px]">{t.reports.kpis[kpi.key]}</p>
-            <p className="condensed mt-1 text-[1.9rem] leading-none font-bold">
+            <p className="condensed mt-1 text-[1.6rem] leading-none font-bold sm:text-[1.9rem]">
               {kpi.value}
             </p>
             <p className="text-ink-3 mt-1.5 text-[12px] leading-snug">
@@ -266,7 +266,7 @@ async function Reports({
         ))}
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <section>
           <h2 className="mb-3 font-semibold">{t.reports.weekly}</h2>
           <div
@@ -283,7 +283,7 @@ async function Reports({
                   className="flex h-full flex-1 flex-col items-center justify-end"
                 >
                   {last ? (
-                    <span className="text-ink mb-1 text-[12px] font-semibold tabular-nums">
+                    <span className="text-ink mb-1 self-end text-[12px] font-semibold whitespace-nowrap tabular-nums">
                       {m(week.sales)}
                     </span>
                   ) : null}
