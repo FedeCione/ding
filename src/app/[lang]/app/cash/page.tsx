@@ -105,7 +105,7 @@ async function Cash({ lang }: { lang: 'es' | 'en' }) {
                   <span className="numbering w-12 text-[12px]">{visit.id}</span>
                   <Link
                     href={`/${lang}/app/agenda?day=${dayOfIso(visit.startsAt, tz)}&id=${visit.id}`}
-                    className="w-36 first-letter:uppercase hover:underline"
+                    className="w-44 whitespace-nowrap first-letter:uppercase hover:underline"
                   >
                     {dayOfIso(visit.startsAt, tz) === today
                       ? t.common.today
@@ -139,7 +139,7 @@ async function Cash({ lang }: { lang: 'es' | 'en' }) {
                   key={index}
                   className="flex flex-wrap items-baseline gap-x-4 px-3 py-2 text-sm"
                 >
-                  <span className="text-ink-3 w-14 tabular-nums">
+                  <span className="text-ink-3 w-[4.5rem] whitespace-nowrap tabular-nums">
                     {timeOf(mv.at, tz, lang)}
                   </span>
                   <span className="min-w-0 flex-1">

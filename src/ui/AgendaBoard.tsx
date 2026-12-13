@@ -17,7 +17,8 @@ const PAPER: Record<string, string> = {
   blue: 'bg-blue',
   green: 'bg-green',
 };
-const GUTTER = 56;
+// English needs room for "AM" and "PM".
+const GUTTER = { es: 56, en: 64 } as const;
 
 export function AgendaBoard({
   agenda,
@@ -105,8 +106,8 @@ export function AgendaBoard({
       <div
         className="grid"
         style={{
-          gridTemplateColumns: `${GUTTER}px repeat(${agenda.staff.length}, minmax(${minColumn}px, 1fr))`,
-          minWidth: GUTTER + agenda.staff.length * minColumn,
+          gridTemplateColumns: `${GUTTER[locale]}px repeat(${agenda.staff.length}, minmax(${minColumn}px, 1fr))`,
+          minWidth: GUTTER[locale] + agenda.staff.length * minColumn,
         }}
       >
         <div className="bg-sheet border-rule sticky top-0 left-0 z-30 border-b" />
@@ -134,15 +135,18 @@ export function AgendaBoard({
           {hours.map((hour) => (
             <span
               key={hour}
-              className="text-ink-3 absolute right-2 -translate-y-1/2 text-[12px] tabular-nums"
+              className="text-ink-3 absolute right-2 -translate-y-1/2 text-[12px] whitespace-nowrap tabular-nums"
               style={{ top: y(hour) }}
             >
-              {hour === open ? null : timeLabel(hour, locale)}
+              {hour === open
+                ? null
+                : // Whole hours read better without ":00" in English.
+                  timeLabel(hour, locale).replace(':00 ', ' ')}
             </span>
           ))}
           {showNow ? (
             <span
-              className="bg-numbering absolute right-1 z-10 -translate-y-1/2 rounded-[2px] px-1 text-[11px] font-semibold text-white tabular-nums"
+              className="bg-numbering absolute right-1 z-10 -translate-y-1/2 rounded-[2px] px-1 text-[11px] font-semibold whitespace-nowrap text-white tabular-nums"
               style={{ top: y(nowMinutes) }}
             >
               {timeLabel(nowMinutes, locale)}
