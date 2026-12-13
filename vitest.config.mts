@@ -16,5 +16,8 @@ export default defineConfig({
     include: ['src/**/*.test.ts'],
     // The tests must not depend on the machine's own time zone.
     env: { TZ: 'Pacific/Auckland' },
+    // Starting Postgres in memory takes a few seconds on a busy machine.
+    testTimeout: 20_000,
+    hookTimeout: 30_000,
   },
 });
