@@ -20,9 +20,10 @@ export function money(cents: number, locale: Locale, currency: Currency) {
   }).format(Math.abs(cents) / 100);
   const sign = cents < 0 ? '-' : '';
   if (locale === 'en') return `${sign}${currency}${number}`;
+  // A no-break space keeps the sign and the amount on one line.
   return currency === '$' || currency === 'S/'
-    ? `${sign}${currency} ${number}`
-    : `${sign}${number} ${currency}`;
+    ? `${sign}${currency}\u00a0${number}`
+    : `${sign}${number}\u00a0${currency}`;
 }
 
 /**

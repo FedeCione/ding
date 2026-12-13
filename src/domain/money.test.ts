@@ -10,11 +10,12 @@ import {
 
 describe('money', () => {
   it('writes amounts the way each language does', () => {
-    expect(money(125_000, 'es', '$')).toBe('$ 1.250');
+    // A no-break space keeps the sign and the amount on one line.
+    expect(money(125_000, 'es', '$')).toBe('$\u00a01.250');
     expect(money(125_000, 'en', '$')).toBe('$1,250');
-    expect(money(1_850, 'es', '€')).toBe('18,50 €');
+    expect(money(1_850, 'es', '€')).toBe('18,50\u00a0€');
     expect(money(1_850, 'en', '€')).toBe('€18.50');
-    expect(money(-4_000, 'es', '$')).toBe('-$ 40');
+    expect(money(-4_000, 'es', '$')).toBe('-$\u00a040');
   });
 
   it('reads what a person types', () => {
@@ -43,7 +44,7 @@ describe('local prices', () => {
     expect(priceScale('Europe/Madrid')).toBe(1);
     expect(priceScale('America/New_York')).toBe(1);
     expect(currencyFor('America/Lima')).toBe('S/');
-    expect(money(4_500, 'es', 'S/')).toBe('S/ 45');
+    expect(money(4_500, 'es', 'S/')).toBe('S/\u00a045');
   });
 
   it('rounds to prices a shop would print', () => {
