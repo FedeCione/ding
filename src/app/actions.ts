@@ -44,7 +44,8 @@ import {
   recentlyCreatedBy,
 } from '@/server/workspace';
 
-const PER_HOUR = 6;
+// How many demos one visitor may open per hour; the e2e suite raises it.
+const PER_HOUR = Number(process.env.DEMOS_PER_HOUR) || 6;
 
 const landingBooking = z.object({
   serviceId: z.number().int().positive(),
