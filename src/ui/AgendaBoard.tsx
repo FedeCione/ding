@@ -64,6 +64,10 @@ export function AgendaBoard({
     nowMinutes !== null && nowMinutes >= open && nowMinutes <= close;
   const y = (minutes: Minutes) => (minutes - open) * perMinute;
 
+  const arrived = highlightId
+    ? agenda.appointments.some((a) => a.id === highlightId)
+    : false;
+
   // Open on what matters: the new slip, or the present moment.
   useEffect(() => {
     const box = scroller.current;
@@ -79,9 +83,10 @@ export function AgendaBoard({
       top: Math.max(0, y(minutes) - rowHeight * 2),
       behavior: target ? 'smooth' : 'auto',
     });
-    // Scroll only when the day or the new slip changes, not every tick.
+    // Scroll only when the day or the new slip changes (or that slip arrives
+    // after a refresh), not on every tick.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [agenda.day, highlightId]);
+  }, [agenda.day, highlightId, arrived]);
 
   function pick(staffId: number, event: MouseEvent<HTMLDivElement>) {
     if (!onPickTime || event.target !== event.currentTarget) return;

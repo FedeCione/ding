@@ -1,4 +1,5 @@
 import 'server-only';
+import { io } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { after } from 'next/server';
@@ -25,6 +26,8 @@ export function secret(): string {
 
 export async function currentSession(): Promise<Session | null> {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  // Everything below depends on the moment of the request, never a prerender.
+  await io();
   return readSession(token, secret(), new Date());
 }
 
@@ -60,4 +63,15 @@ export async function requireBusiness(locale: Locale): Promise<Business> {
 export async function visitorAddress(): Promise<string> {
   const list = (await headers()).get('x-forwarded-for') ?? '';
   return list.split(',')[0]?.trim() || 'local';
+}
+
+/** Where this site is served from, to print links and QR codes to it. */
+export async function siteOrigin(): Promise<string> {
+  const list = await headers();
+  const host =
+    list.get('x-forwarded-host') ?? list.get('host') ?? 'localhost:3000';
+  const proto =
+    list.get('x-forwarded-proto') ??
+    (host.startsWith('localhost') ? 'http' : 'https');
+  return `${proto}://${host}`;
 }

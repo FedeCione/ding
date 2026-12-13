@@ -1,4 +1,4 @@
-import { and, asc, eq, gte, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, lt, sql } from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { buildReport, type Report } from '@/domain/report';
 import {
@@ -24,6 +24,7 @@ export interface AgendaAppointment {
   clientId: number;
   clientName: string;
   clientPhone: string;
+  serviceId: number;
   serviceName: string;
   startsAt: string;
   endsAt: string;
@@ -114,6 +115,7 @@ export async function agendaDay(
         clientId: t.appointments.clientId,
         clientName: t.clients.name,
         clientPhone: t.clients.phone,
+        serviceId: t.appointments.serviceId,
         serviceName: t.services.name,
         startsAt: t.appointments.startsAt,
         endsAt: t.appointments.endsAt,
@@ -275,4 +277,57 @@ export async function loadReport(
     staff,
     services,
   };
+}
+
+export interface LatestOnline {
+  id: number;
+  clientName: string;
+  serviceName: string;
+  startsAt: string;
+  createdAt: string;
+}
+
+/** The last booking a customer made online, to ring the bell for it. */
+export async function latestOnline(
+  db: Db,
+  workspaceId: string,
+): Promise<LatestOnline | null> {
+  const [row] = await db
+    .select({
+      id: t.appointments.id,
+      clientName: t.clients.name,
+      serviceName: t.services.name,
+      startsAt: t.appointments.startsAt,
+      createdAt: t.appointments.createdAt,
+    })
+    .from(t.appointments)
+    .innerJoin(
+      t.clients,
+      and(
+        eq(t.clients.workspaceId, t.appointments.workspaceId),
+        eq(t.clients.id, t.appointments.clientId),
+      ),
+    )
+    .innerJoin(
+      t.services,
+      and(
+        eq(t.services.workspaceId, t.appointments.workspaceId),
+        eq(t.services.id, t.appointments.serviceId),
+      ),
+    )
+    .where(
+      and(
+        eq(t.appointments.workspaceId, workspaceId),
+        eq(t.appointments.source, 'online'),
+      ),
+    )
+    .orderBy(desc(t.appointments.createdAt), desc(t.appointments.id))
+    .limit(1);
+  return row
+    ? {
+        ...row,
+        startsAt: row.startsAt.toISOString(),
+        createdAt: row.createdAt.toISOString(),
+      }
+    : null;
 }

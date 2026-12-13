@@ -57,6 +57,7 @@ export function sampleAgenda(
           clientId: a.clientId,
           clientName: client.name,
           clientPhone: client.phone,
+          serviceId: a.serviceId,
           serviceName: services.get(a.serviceId)!.name,
           startsAt: a.startsAt.toISOString(),
           endsAt: a.endsAt.toISOString(),

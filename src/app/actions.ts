@@ -28,7 +28,7 @@ import {
   type Refusal,
 } from '@/server/bookings';
 import { addExpense, closeDay } from '@/server/cash';
-import { addFollowUp, updateClient } from '@/server/clients';
+import { addFollowUp, listClients, updateClient } from '@/server/clients';
 import { currentBusiness, db, secret, visitorAddress } from '@/server/context';
 import {
   originOf,
@@ -416,4 +416,19 @@ export async function publicBookAction(
   if (!result.ok) return result;
   const staffId = await staffOf(db, workspace.id, result.id);
   return { ok: true, id: result.id, staffId };
+}
+
+export async function findClientsAction(
+  query: string,
+): Promise<{ id: number; name: string; phone: string }[]> {
+  const found = await business('clients');
+  const wanted = z.string().trim().min(2).max(40).safeParse(query);
+  if (!found.ok || !wanted.success) return [];
+  const { rows } = await listClients(
+    db,
+    found.workspace.id,
+    { query: wanted.data, filter: 'all' },
+    found.now,
+  );
+  return rows.slice(0, 8).map(({ id, name, phone }) => ({ id, name, phone }));
 }
