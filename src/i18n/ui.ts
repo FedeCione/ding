@@ -18,6 +18,8 @@ const es = {
     title: 'Ding: reservas, clientes y caja para negocios con turnos',
     description:
       'Tus clientes reservan desde el celular y la agenda se llena sola. Recepción cobra, cierra la caja y sabe quién dejó de venir. Demo con datos de ejemplo.',
+    imageAlt:
+      'Portada de Ding: el celular de un cliente reservando un turno junto a la agenda del día en recepción.',
   },
   common: {
     demo: 'Demo',
@@ -269,6 +271,8 @@ const en: Dictionary = {
     title: 'Ding: bookings, clients and cash for appointment businesses',
     description:
       'Clients book from their phone and the schedule fills itself. The front desk takes payments, closes the till and knows who stopped coming. Demo with sample data.',
+    imageAlt:
+      'Ding’s home page: a client’s phone booking a service next to the front desk’s schedule for the day.',
   },
   common: {
     demo: 'Demo',
