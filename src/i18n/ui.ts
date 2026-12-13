@@ -112,6 +112,11 @@ const es = {
     phoneError: 'Escribe un teléfono con al menos 8 números.',
     poweredBy: 'Reservas con Timbre',
   },
+  bookingPage: {
+    note: 'Así reservan los clientes de {business}. Lo que reserves aquí suena al instante en la agenda del sistema.',
+    gone: 'Esta página de reservas era de una demo que ya se borró.',
+    tryIt: 'Probar Timbre',
+  },
   agenda: {
     newBooking: 'Nueva reserva',
     now: 'Ahora',
@@ -355,6 +360,11 @@ const en: Dictionary = {
     nameError: 'Write your name.',
     phoneError: 'Write a phone with at least 8 digits.',
     poweredBy: 'Bookings by Timbre',
+  },
+  bookingPage: {
+    note: 'This is how clients of {business} book. Whatever you book here rings on the system’s schedule right away.',
+    gone: 'This booking page belonged to a demo that has been deleted.',
+    tryIt: 'Try Timbre',
   },
   agenda: {
     newBooking: 'New booking',
