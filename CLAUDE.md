@@ -18,14 +18,9 @@ On this Windows machine run pnpm through corepack:
   database from `docker compose up -d`)
 - `db:generate` after editing `src/server/db/schema.ts`, then `db:migrate`
 
-## Layout
-
-- `src/domain` pure rules, no I/O: time, availability, money, reports,
-  client standing, sample data (`sample/build.ts`, seeded)
-- `src/server` database access; every function takes `db` and a
-  workspace id first, and `now` last when time matters
-- `src/ui` shared client components; `src/app` routes and server actions
-- `src/i18n/ui.ts` all interface wording, Spanish and English
+To check a change end to end, locally and on its preview, use the `verify`
+skill (`.claude/skills/verify/SKILL.md`). CI runs typecheck, lint, test and
+build on every PR.
 
 ## Rules that bite in this Next.js version
 
@@ -38,10 +33,15 @@ On this Windows machine run pnpm through corepack:
 
 ## Conventions
 
-- Every table is keyed by `workspace_id`; never query without it.
+- Every table is keyed by `workspace_id`; never query without it. Server
+  functions take `db` and the workspace id first, and `now` last when time
+  matters, so tests can set the time.
 - Money is integer cents; `money()` formats it.
+- All interface wording lives in `src/i18n/ui.ts`, in Spanish and English.
 - Interface copy: plain words, sentence case, neutral Spanish with "tú".
   No contact details anywhere in the demo.
 - Tests first for domain and server code; factories in
   `src/server/testing/business.ts`.
 - Prettier (single quotes, trailing commas) and LF line endings.
+- `vercel.json` migrates before every build, previews included, so read a
+  migration before pushing its branch.
