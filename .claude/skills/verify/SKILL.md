@@ -28,10 +28,18 @@ on the PR; both must pass.
 
 ## 3. On the preview
 
-Vercel builds a preview of the PR's branch. Its URL is in `gh pr checks` (the
-Vercel row). Open a demo there and check the part the change touched. If the
-preview answers 401 with Vercel's login page, it is protected: tell Fede instead
-of logging in.
+Vercel builds a preview of the PR's branch, and its link is in Vercel's comment on
+the PR (`gh api repos/FedeCione/ding/issues/<number>/comments`). Previews sit
+behind Vercel's login: a plain request redirects to `vercel.com/sso-api`. To get in,
+send `x-vercel-protection-bypass: <secret>` and `x-vercel-set-bypass-cookie: true`
+(with curl `-H`, or in the browser through `page.context().setExtraHTTPHeaders()`
+in a `run-code` script). The secret is `VERCEL_AUTOMATION_BYPASS_SECRET` in
+`.env.local`. A Python step writes it into a temporary script without printing it,
+and the script is deleted once it has run. If `.env.local` has no secret yet, say
+so and skip this step. Fede generates it in Vercel: the project, then Settings,
+Deployment Protection, Protection Bypass for Automation.
+
+Open a demo there and check the part the change touched.
 
 After the merge, check `https://ding-demo.vercel.app` the same way.
 
